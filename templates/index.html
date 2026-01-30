@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Similarity & Semantic Difference</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin: 20px;
+        }
+        input[type="file"] {
+            margin: 10px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        img {
+            width: 300px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #222;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Similarity and Semantic Difference</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image1" required>
+        <input type="file" name="image2" required><br><br>
+        <input type="submit" value="Compare Images">
+    </form>
+
+    {% if similarity %}
+    <div class="container">
+        <div>
+            <h3>Image 1</h3>
+            <img src="{{ image1 }}" alt="Image 1">
+        </div>
+        <div>
+            <h3>Image 2</h3>
+            <img src="{{ image2 }}" alt="Image 2">
+        </div>
+        <div>
+            <h3>Semantic Difference</h3>
+            <img src="{{ diff_image }}" alt="Difference">
+        </div>
+    </div>
+
+    <div class="result">
+        Similarity Score: {{ similarity }}%
+    </div>
+    {% endif %}
+</body>
+</html>
